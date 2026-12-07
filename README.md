@@ -2,6 +2,10 @@
 
 这是一个持续更新的人工智能课程笔记站点，使用 Markdown 记录课堂知识，并通过 GitHub Pages 公开发布。
 
+## 在线访问
+
+https://1w1016.github.io/ai-course-notes/
+
 ## 当前内容
 
 1. [GitHub 使用教学](01-GitHub使用教学.md)
