@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="人工智能课程学习笔记，持续记录课堂知识与实践方法。">
+  <meta name="theme-color" content="#0d1b2a">
+  <title>人工智能课程笔记</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("notes-theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true">
+    <span id="reading-progress-bar"></span>
+  </div>
+
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" type="button"
+      aria-label="打开课程目录" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#" aria-label="返回笔记首页">
+      <span class="brand-mark">AI</span>
+      <span class="brand-copy">
+        <strong>人工智能课程笔记</strong>
+        <small>Course Notes</small>
+      </span>
+    </a>
+    <button class="theme-button" id="theme-button" type="button" aria-label="切换深色模式">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span class="theme-label">主题</span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="course-meta">
+          <span class="eyebrow">LEARNING LOG</span>
+          <h1>把知识<br>整理成体系</h1>
+          <p>课堂概念、命令速查、实验方法与复习清单。</p>
+        </div>
+
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="搜索笔记…" autocomplete="off">
+        </label>
+
+        <nav class="note-nav" aria-label="课程笔记目录">
+          <p class="nav-heading">课程目录</p>
+          <div id="note-list"></div>
+          <p class="empty-search" id="empty-search" hidden>没有匹配的笔记</p>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>持续更新中</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+    <main class="main" id="main">
+      <div class="content-shell">
+        <div class="note-kicker">
+          <span id="note-number">第 1 讲</span>
+          <span class="kicker-line"></span>
+          <span>学习笔记</span>
+        </div>
+
+        <article class="markdown-body" id="note-content" aria-live="polite">
+          <div class="loading-card">
+            <span class="loading-orbit" aria-hidden="true"></span>
+            <p>正在打开课堂笔记…</p>
+          </div>
+        </article>
+
+        <nav class="pager" id="pager" aria-label="笔记翻页">
+          <button class="pager-button previous" id="previous-note" type="button" hidden>
+            <span>上一篇</span>
+            <strong></strong>
+          </button>
+          <button class="pager-button next" id="next-note" type="button" hidden>
+            <span>下一篇</span>
+            <strong></strong>
+          </button>
+        </nav>
+
+        <footer class="page-footer">
+          <p>人工智能课程笔记 · 用清晰的记录积累理解</p>
+          <button class="back-to-top" id="back-to-top" type="button">返回顶部 ↑</button>
+        </footer>
+      </div>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <p class="nav-heading">本页目录</p>
+      <div id="toc-list" class="toc-list"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">需要启用 JavaScript 才能在网页中渲染 Markdown 笔记。</p>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
